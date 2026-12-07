@@ -19,7 +19,7 @@ Repère du kit : X est, Y nord, Z haut, mm ; origine = centre de l'emprise OSM r
 import json, math, sys
 import numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-sys.path.insert(0, __import__('os').environ.get('VUE3D_IGN', '../../vue-3d-ign'))
+sys.path.insert(0, __import__('chemins').VUE3D_IGN)
 from sclib import Script, mm
 from local import vers_local
 from vue3d.modeles3d import emprises

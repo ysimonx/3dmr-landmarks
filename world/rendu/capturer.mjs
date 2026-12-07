@@ -1,6 +1,7 @@
 // node capturer.mjs <port> <sortie.png> <requête de vue.html>…  (plusieurs paires sortie/requête)
 import {createRequire} from 'node:module';
-const puppeteer = createRequire((process.env.VUE3D_IGN ?? '../../vue-3d-ign') + '/package.json')('puppeteer-core');
+import {resolve} from 'node:path';
+const puppeteer = createRequire(process.env.VUE3D_IGN ? resolve(process.env.VUE3D_IGN, 'package.json') : new URL('../../../vue-3d-ign/package.json', import.meta.url))('puppeteer-core');
 const [port, ...paires] = process.argv.slice(2);
 const b = await puppeteer.launch({executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--use-angle=metal', '--enable-gpu']});
 for (let i = 0; i < paires.length; i += 2) {

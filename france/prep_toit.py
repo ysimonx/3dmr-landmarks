@@ -14,7 +14,7 @@ import colorsys
 K, PRE = sys.argv[1], sys.argv[2]
 ANGLE, CX, CY, DU, DV = (float(x) for x in sys.argv[3:8])
 S = __import__('os').environ.get('WORK', 'work')
-spec = importlib.util.spec_from_file_location("k", __import__('os').environ.get('VUE3D_IGN', '../../vue-3d-ign') + '/outils/kit_monument.py')
+spec = importlib.util.spec_from_file_location("k", __import__('chemins').VUE3D_IGN + '/outils/kit_monument.py')
 k = importlib.util.module_from_spec(spec); spec.loader.exec_module(k)
 kit = json.load(open(f"{K}/kit.json")); g = k.Grille(*kit["grille"])
 d = np.load(f"{K}/lidar.npz")

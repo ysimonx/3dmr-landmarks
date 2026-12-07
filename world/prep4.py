@@ -1,7 +1,7 @@
 """Ancre (règle de la vue), emprise et building:part OSM en coordonnées locales, pour la série 4."""
 import json, sys
 import numpy as np
-sys.path.insert(0, __import__('os').environ.get('VUE3D_IGN', '../../vue-3d-ign')); sys.path.insert(0, '.')
+sys.path.insert(0, __import__('chemins').VUE3D_IGN); sys.path.insert(0, '.')
 from vue3d.modeles3d import element_osm, emprises, ancre
 from local import vers_local
 from shapely.geometry import Polygon

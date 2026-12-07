@@ -26,7 +26,7 @@ Modelés à part, d'après les coupes du LiDAR :
 import json, math, sys
 import numpy as np, shapely
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-sys.path.insert(0, __import__('os').environ.get('VUE3D_IGN', '../../vue-3d-ign'))
+sys.path.insert(0, __import__('chemins').VUE3D_IGN)
 from sclib import Script, revolution
 from raster_poly import fermer, ouvrir, polygones
 from local import vers_local

@@ -3,7 +3,7 @@ haut de la maille), séparé selon la pente du modèle : mailles plates (pente <
 (> 60°) ramenées en plan (écart / tan pente). Usage : python comparer_pente.py <kit> <modele.glb>"""
 import json, os, sys
 import numpy as np
-sys.path.insert(0, __import__('os').environ.get('VUE3D_IGN', '../../vue-3d-ign') + '/outils')
+sys.path.insert(0, __import__('chemins').VUE3D_IGN + '/outils')
 import kit_monument as km
 kit, glb = sys.argv[1], sys.argv[2]
 k = json.load(open(os.path.join(kit, "kit.json")))

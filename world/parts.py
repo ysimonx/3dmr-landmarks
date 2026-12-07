@@ -1,5 +1,5 @@
 import json, sys, math
-sys.path.insert(0, __import__('os').environ.get('VUE3D_IGN', '../../vue-3d-ign')); sys.path.insert(0, '.')
+sys.path.insert(0, __import__('chemins').VUE3D_IGN); sys.path.insert(0, '.')
 from osmmap import charger
 from local import vers_local
 from vue3d.modeles3d import emprises, ancre

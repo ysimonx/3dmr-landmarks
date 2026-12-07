@@ -8,7 +8,7 @@ import importlib.util, json, math, sys
 import numpy as np
 S = __import__('os').environ.get('WORK', 'work')
 K = __import__('os').environ.get('KITS', 'kits') + '/mont-saint-michel'
-spec = importlib.util.spec_from_file_location("k", __import__('os').environ.get('VUE3D_IGN', '../../vue-3d-ign') + '/outils/kit_monument.py')
+spec = importlib.util.spec_from_file_location("k", __import__('chemins').VUE3D_IGN + '/outils/kit_monument.py')
 k = importlib.util.module_from_spec(spec); spec.loader.exec_module(k)
 lat0, lon0 = 48.6360592, -1.5115159
 M = k.M_PAR_DEGRE; KX = M * math.cos(math.radians(lat0))

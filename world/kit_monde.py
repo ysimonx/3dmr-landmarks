@@ -7,7 +7,7 @@ comparaison ; 2, 17 gardées ; le reste écarté.
 """
 import json, os, sys
 import numpy as np
-sys.path.insert(0, __import__('os').environ.get('VUE3D_IGN', '../../vue-3d-ign'))
+sys.path.insert(0, __import__('chemins').VUE3D_IGN)
 from shapely.geometry import Polygon
 from vue3d.modeles3d import emprises
 from local import vers_local

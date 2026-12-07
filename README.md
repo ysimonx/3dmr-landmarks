@@ -11,10 +11,12 @@ They come from the discussion [45 landmark models added to 3dmr.eu](https://comm
 
 ## How the models were made
 
-An AI agent did the modelling: Claude, in Claude Code, drove the parametric CAD application [SolidCraft](https://solidcraft.app). It worked in one of two ways:
+An AI agent did the modelling: Claude, in Claude Code, drove the parametric CAD application [SolidCraft](https://solidcraft.io). It worked in one of two ways:
 
 - **Directly, through SolidCraft's MCP server.** Most French monuments were built this way, step by step, without a standalone script.
 - **Through Python scripts.** For the large models (Versailles, Millau, Chambord) and for the whole world series, Claude wrote Python scripts. Each script writes a list of SolidCraft commands (extrusions, revolutions, lofts, cuts) to a JSON file, which `solidcraft-cli run` executes headless. Those scripts are what this repository contains.
+
+To connect Claude to SolidCraft over MCP yourself, see this four-step tutorial (in French): [Concevoir une pièce en CAO avec Claude et MCP](https://yannicksimon.fr/cas-d-usage/cao-solidcraft-claude-mcp/).
 
 Each model was then compared with airborne LiDAR, corrected, and checked in place in [vue-3d-ign](https://github.com/ysimonx/vue-3d-ign) before publication. Yannick Simon chose the monuments, reviewed every model, and did the publishing and the OSM tagging.
 
@@ -117,7 +119,7 @@ Paths are set by environment variables:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `VUE3D_IGN` | `../../vue-3d-ign` | the vue-3d-ign checkout |
+| `VUE3D_IGN` | `vue-3d-ign` next to this repository | the vue-3d-ign checkout (`chemins.py` resolves the default from the script's own location) |
 | `WORK` | `work` | working folder with each landmark's inputs (OSM element JSON, LiDAR extracts) |
 | `KITS` | `kits` | LiDAR kits made by `kit_monument.py` (French monuments) |
 | `AMBIENTCG` | `textures/ambientcg` | ambientCG textures, for `textures_ajouter.py` |

@@ -7,7 +7,7 @@ The scripts behind 56 landmark models published on [3dmr.eu](https://3dmr.eu), t
 
 The scripts are released under **CC0**, like the models, so anyone can fix or extend a model.
 
-They come from the discussion [45 landmark models added to 3dmr.eu](https://community.openstreetmap.org/t/45-landmark-models-added-to-3dmr-eu-and-tagged-in-osm-how-i-made-them-and-how-you-can-too/151081) on the OSM community forum. The full write-up, in French, is [Monuments de France en 3D](https://yannicksimon.fr/monuments-de-france-en-3d-vue-3d-ign/).
+They come from the discussion [45 landmark models added to 3dmr.eu](https://community.openstreetmap.org/t/45-landmark-models-added-to-3dmr-eu-and-tagged-in-osm-how-i-made-them-and-how-you-can-too/151081) on the OSM community forum. The full write-up is [56 landmarks modelled in 3D by Claude in SolidCraft, and given to OpenStreetMap](https://yannicksimon.fr/en/claude-solidcraft-3dmr-landmarks/) ([in French](https://yannicksimon.fr/monuments-de-france-en-3d-vue-3d-ign/)).
 
 ## How the models were made
 
@@ -16,7 +16,7 @@ An AI agent did the modelling: Claude, in Claude Code, drove the parametric CAD 
 - **Directly, through SolidCraft's MCP server.** Most French monuments were built this way, step by step, without a standalone script.
 - **Through Python scripts.** For the large models (Versailles, Millau, Chambord) and for the whole world series, Claude wrote Python scripts. Each script writes a list of SolidCraft commands (extrusions, revolutions, lofts, cuts) to a JSON file, which `solidcraft-cli run` executes headless. Those scripts are what this repository contains.
 
-To connect Claude to SolidCraft over MCP yourself, see this four-step tutorial (in French): [Concevoir une pièce en CAO avec Claude et MCP](https://yannicksimon.fr/cas-d-usage/cao-solidcraft-claude-mcp/).
+To connect Claude to SolidCraft over MCP yourself, see this four-step tutorial: [Claude + SolidCraft over MCP](https://yannicksimon.fr/en/claude-solidcraft-mcp-cad/). Without open LiDAR, the same method works from photos: [a clock tower modelled from four photos](https://yannicksimon.fr/en/clock-tower-from-photos-claude-solidcraft/).
 
 Each model was then compared with airborne LiDAR, corrected, and checked in place in [vue-3d-ign](https://github.com/ysimonx/vue-3d-ign) before publication. Yannick Simon chose the monuments, reviewed every model, and did the publishing and the OSM tagging.
 
@@ -150,3 +150,7 @@ Where no open LiDAR exists (Giza, Pisa, Singapore, Stonehenge, Istanbul…), a m
 ## Licence
 
 [CC0 1.0 Universal](LICENSE): no rights reserved. The models on 3dmr.eu are CC0 as well.
+
+## Author
+
+[Yannick Simon](https://yannicksimon.fr/en/), French engineer (Arts et Métiers), former CTO of Rue du Commerce. He builds industrial and open-data software with Claude, in the Aix-Marseille region and remotely. Feedback on a model is welcome in an issue, or on the [OSM forum thread](https://community.openstreetmap.org/t/45-landmark-models-added-to-3dmr-eu-and-tagged-in-osm-how-i-made-them-and-how-you-can-too/151081).

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#b9c9d8}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w')||1200), H = +(q.get('h')||800);
+const r = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+r.setSize(W,H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(0xb9c9d8);
+const pm = new THREE.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const g = await new GLTFLoader().loadAsync(q.get('f'));
+const m = g.scene; s.add(m);
+m.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+const box = new THREE.Box3().setFromObject(m), c = box.getCenter(new THREE.Vector3()), t = box.getSize(new THREE.Vector3());
+const R = Math.max(t.x, t.y, t.z);
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(R*6, R*6), new THREE.MeshStandardMaterial({color:0x8a8a80, roughness:1}));
+sol.rotation.x = -Math.PI/2; sol.position.y = box.min.y - 0.05; sol.receiveShadow = true; s.add(sol);
+s.add(new THREE.HemisphereLight(0xdde8ff, 0x665544, 0.6));
+const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(c.x + R, c.y + R*1.5, c.z + R*0.8); d.target.position.copy(c);
+d.castShadow = true; d.shadow.mapSize.set(4096,4096); const sc = d.shadow.camera; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.near = 0.1; sc.far = R*5; d.shadow.bias = -0.0005;
+s.add(d, d.target);
+const fov = +(q.get('fov')||35), yaw = +(q.get('yaw')||35)*Math.PI/180, pitch = +(q.get('pitch')||20)*Math.PI/180, dist = +(q.get('dist')||1.6);
+const cam = new THREE.PerspectiveCamera(fov, W/H, R/1000, R*20);
+const tx = q.has('cx') ? new THREE.Vector3(c.x + +q.get('cx'), box.min.y + +q.get('cy'), c.z + +q.get('cz')) : c;
+const D = (q.has('d') ? +q.get('d') : R*dist);
+cam.position.set(tx.x + D*Math.cos(pitch)*Math.sin(yaw), tx.y + D*Math.sin(pitch), tx.z + D*Math.cos(pitch)*Math.cos(yaw));
+cam.lookAt(tx);
+r.render(s, cam); requestAnimationFrame(() => { r.render(s, cam); window.PRET = true; });
+</script></body></html>
